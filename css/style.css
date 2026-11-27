@@ -1,4 +1,6 @@
 :root {
+    --color-bg: #F7EFE8;
+    --color-text: #111827;
     --font: "Fredoka", sans-serif;
 }
 
@@ -10,20 +12,56 @@
 
 body {
     font-family: var(--font);
+    background: var(--color-bg);
+    color: var(--color-text);
+    transition: background 0.3s, color 0.3s;
+}
+
+body.dark {
+    background: #111827;
+    color: #F7EFE8;
+}
+
+.theme-btn {
+    font-size: 1.75rem;
+    border-radius: 50%;
+    width: 3.25rem;
+    height: 3.25rem;
+    background: #57678A;
+    border: none;
+}
+
+body.dark .theme-btn {
+    background: #2D3954;
+}
+
+header {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 2rem;
 }
 
 .container {
+    max-width: 80rem;
+    margin-inline: auto;
+}
+
+.main {
     display: flex;
     flex-direction: column;
     align-items: center;
-    max-width: 80rem;
-    margin-inline: auto;
     padding-top: 5rem;
     gap: 2rem;
 }
 
 h1 {
-    font-size: 3rem;
+    font-size: 6rem;
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 2.5rem;
+    font-weight: 400;
 }
 
 .answers {
