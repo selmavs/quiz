@@ -1,0 +1,17 @@
+:root {
+    --font: "Fredoka", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font);
+}
+
+h1 {
+    font-size: 3rem;
+}
