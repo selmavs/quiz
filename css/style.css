@@ -1,6 +1,8 @@
 :root {
     --color-bg: #F7EFE8;
     --color-text: #111827;
+    --color-text-muted: #334060;
+    --color-primary: #FACC15;
     --font: "Fredoka", sans-serif;
 }
 
@@ -46,17 +48,18 @@ header {
     margin-inline: auto;
 }
 
-.main {
+main {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: 5rem;
-    gap: 2rem;
+    padding-top: 3rem;
+    gap: 1rem;
 }
 
 h1 {
-    font-size: 6rem;
-    font-weight: 600;
+    font-size: 5rem;
+    font-weight: 700;
+    padding-bottom: 4rem;
 }
 
 h2 {
@@ -67,8 +70,50 @@ h2 {
 .answers {
     display: flex;
     gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+.progress {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+}
+
+.question {
+    font-size: 2.5rem;
+}
+
+body.dark .progress {
+    color: var(--color-bg);
 }
 
 .result {
-    min-height: 1.5rem;
+    min-height: 3.75rem;
+    padding: 1rem 0 1.25rem;
+    font-size: 1.25rem;
+}
+
+.answers-btn, .answers-btn:disabled {
+    padding: 0.75rem 1.5rem;
+    min-width: 8rem;
+    border: none;
+    border-radius: 999px;
+    color: var(--color-text);
+    background: var(--color-primary);
+    font: inherit;
+    font-weight: 500;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.next-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-text);
+    font: inherit;
+    background: transparent;
+}
+
+body.dark .next-btn {
+    color: var(--color-bg);
+    border: 1px solid var(--color-bg);
 }
