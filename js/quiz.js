@@ -3,17 +3,27 @@ const questionEl = document.querySelector("#question");
 const trueBtn = document.querySelector("#true-btn");
 const falseBtn = document.querySelector("#false-btn");
 const resultEl = document.querySelector("#result");
+const nextBtn = document.querySelector("#next-btn");
+const progressEl = document.querySelector("#progress");
 
 const questions = [
     { text: "Här är frågan.", answer: false },
+    { text: "En annan fråga.", answer: true }
 ];
 
 let questionIndex = 0;
+let answered = false;
 
 function showQuestion() {
     const currentQuestion = questions[questionIndex];
 
+    progressEl.textContent = `Fråga ${questionIndex + 1} av ${questions.length}`;
     questionEl.textContent = currentQuestion.text;
+    resultEl.textContent = "";
+
+    answered = false;
+    trueBtn.disabled = false;
+    falseBtn.disabled = false;
 }
 
 function checkAnswer(choice) {
@@ -24,6 +34,20 @@ function checkAnswer(choice) {
     } else {
         resultEl.textContent = "Fel.";
     }
+
+    answered = true;
+    trueBtn.disabled = true;
+    falseBtn.disabled = true;
+}
+
+function nextQuestion() {
+    if (answered === false) {
+        resultEl.textContent = "Nu var du snabb. Först behöver vi ett svar!";
+        return;
+    }
+    
+    questionIndex++;
+    showQuestion();
 }
 
 showQuestion();
@@ -45,3 +69,5 @@ trueBtn.addEventListener("click", () => {
 falseBtn.addEventListener("click", () => {
     checkAnswer(false);
 });
+
+nextBtn.addEventListener("click", nextQuestion);
