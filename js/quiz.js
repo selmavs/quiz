@@ -5,6 +5,7 @@ const falseBtn = document.querySelector("#false-btn");
 const resultEl = document.querySelector("#result");
 const nextBtn = document.querySelector("#next-btn");
 const progressEl = document.querySelector("#progress");
+const restartBtn = document.querySelector("#restart-btn");
 
 const questions = [
     { text: "Här är frågan.", answer: false },
@@ -21,6 +22,7 @@ function showQuestion() {
     progressEl.textContent = `Fråga ${questionIndex + 1} av ${questions.length}`;
     questionEl.textContent = currentQuestion.text;
     resultEl.textContent = "";
+    nextBtn.textContent = "Nästa fråga";
 
     answered = false;
     trueBtn.disabled = false;
@@ -59,11 +61,24 @@ function nextQuestion() {
         trueBtn.hidden = true;
         falseBtn.hidden = true;
         nextBtn.hidden = true;
+        restartBtn.hidden = false;
         resultEl.textContent = "";
         questionEl.textContent = `${score} av ${questions.length} rätt!`;
     } else {
         showQuestion();
     }
+}
+
+function restart() {
+    questionIndex = 0;
+    score = 0;
+
+    trueBtn.hidden = false;
+    falseBtn.hidden = false;
+    nextBtn.hidden = false;
+    restartBtn.hidden = true;
+
+    showQuestion();
 }
 
 showQuestion();
@@ -87,3 +102,4 @@ falseBtn.addEventListener("click", () => {
 });
 
 nextBtn.addEventListener("click", nextQuestion);
+restartBtn.addEventListener("click", restart);
