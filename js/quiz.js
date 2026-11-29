@@ -38,6 +38,10 @@ function checkAnswer(choice) {
     answered = true;
     trueBtn.disabled = true;
     falseBtn.disabled = true;
+
+    if (questionIndex === questions.length - 1) {
+        nextBtn.textContent = "Se resultat";
+    }
 }
 
 function nextQuestion() {
