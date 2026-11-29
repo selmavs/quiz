@@ -111,6 +111,7 @@ body.dark .progress {
     border: 1px solid var(--color-text);
     font: inherit;
     background: transparent;
+    cursor: pointer;
 }
 
 body.dark .next-btn {

@@ -13,6 +13,7 @@ const questions = [
 
 let questionIndex = 0;
 let answered = false;
+let score = 0;
 
 function showQuestion() {
     const currentQuestion = questions[questionIndex];
@@ -31,6 +32,7 @@ function checkAnswer(choice) {
 
     if (choice === correctAnswer) {
         resultEl.textContent = "Rätt!";
+        score++;
     } else {
         resultEl.textContent = "Fel.";
     }
@@ -51,7 +53,17 @@ function nextQuestion() {
     }
     
     questionIndex++;
-    showQuestion();
+
+    if (questionIndex === questions.length) {
+        progressEl.textContent = "";
+        trueBtn.hidden = true;
+        falseBtn.hidden = true;
+        nextBtn.hidden = true;
+        resultEl.textContent = "";
+        questionEl.textContent = `${score} av ${questions.length} rätt!`;
+    } else {
+        showQuestion();
+    }
 }
 
 showQuestion();
