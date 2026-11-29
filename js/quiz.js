@@ -57,16 +57,20 @@ function nextQuestion() {
     questionIndex++;
 
     if (questionIndex === questions.length) {
-        progressEl.textContent = "";
-        trueBtn.hidden = true;
-        falseBtn.hidden = true;
-        nextBtn.hidden = true;
-        restartBtn.hidden = false;
-        resultEl.textContent = "";
-        questionEl.textContent = `${score} av ${questions.length} rätt!`;
+        finalScore();
     } else {
         showQuestion();
     }
+}
+
+function finalScore() {
+    progressEl.textContent = "";
+    trueBtn.hidden = true;
+    falseBtn.hidden = true;
+    nextBtn.hidden = true;
+    restartBtn.hidden = false;
+    resultEl.textContent = "";
+    questionEl.textContent = `${score} av ${questions.length} rätt!`;
 }
 
 function restart() {
