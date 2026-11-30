@@ -118,3 +118,7 @@ body.dark .next-btn, body.dark .restart-btn {
     color: var(--color-bg);
     border: 1px solid var(--color-bg);
 }
+
+[hidden] {
+    display: none !important;
+}

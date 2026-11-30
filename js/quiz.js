@@ -1,15 +1,28 @@
 const themeBtn = document.querySelector("#theme-btn");
 const questionEl = document.querySelector("#question");
-const trueBtn = document.querySelector("#true-btn");
-const falseBtn = document.querySelector("#false-btn");
+const optionsEl = document.querySelector("#options");
 const resultEl = document.querySelector("#result");
 const nextBtn = document.querySelector("#next-btn");
 const progressEl = document.querySelector("#progress");
 const restartBtn = document.querySelector("#restart-btn");
 
 const questions = [
-    { text: "Här är frågan.", answer: false },
-    { text: "En annan fråga.", answer: true }
+    { 
+        text: "Vättern är Sveriges största sjö", 
+        options: [
+            { id: "true", text: "Sant" },
+            { id: "false", text: "Falskt" }
+        ],
+        answer: ["false"]
+    },
+    {
+        text: "Sveriges huvudstad ligger vid Mälaren",
+        options: [
+            { id: "true", text: "Sant" },
+            { id: "false", text: "Falskt" }
+        ],
+        answer: ["true"]
+    }
 ];
 
 let questionIndex = 0;
@@ -23,16 +36,26 @@ function showQuestion() {
     questionEl.textContent = currentQuestion.text;
     resultEl.textContent = "";
     nextBtn.textContent = "Nästa fråga";
-
     answered = false;
-    trueBtn.disabled = false;
-    falseBtn.disabled = false;
+
+    optionsEl.innerHTML = "";
+
+    currentQuestion.options.forEach((option) => {
+        const button = document.createElement("button");
+        button.textContent = option.text;
+        button.classList.add("answers-btn");
+        button.addEventListener("click", () => {
+            checkAnswer(option.id);
+        });
+
+        optionsEl.append(button);
+    });
 }
 
-function checkAnswer(choice) {
-    const correctAnswer = questions[questionIndex].answer;
+function checkAnswer(choiceId) {
+    const currentQuestion = questions[questionIndex];
 
-    if (choice === correctAnswer) {
+    if (currentQuestion.answer.includes(choiceId)) {
         resultEl.textContent = "Rätt!";
         score++;
     } else {
@@ -40,8 +63,10 @@ function checkAnswer(choice) {
     }
 
     answered = true;
-    trueBtn.disabled = true;
-    falseBtn.disabled = true;
+
+    optionsEl.querySelectorAll("button").forEach((button) => {
+        button.disabled = true;
+    });
 
     if (questionIndex === questions.length - 1) {
         nextBtn.textContent = "Se resultat";
@@ -65,8 +90,7 @@ function nextQuestion() {
 
 function finalScore() {
     progressEl.textContent = "";
-    trueBtn.hidden = true;
-    falseBtn.hidden = true;
+    optionsEl.hidden = true;
     nextBtn.hidden = true;
     restartBtn.hidden = false;
     resultEl.textContent = "";
@@ -77,8 +101,7 @@ function restart() {
     questionIndex = 0;
     score = 0;
 
-    trueBtn.hidden = false;
-    falseBtn.hidden = false;
+    optionsEl.hidden = false;
     nextBtn.hidden = false;
     restartBtn.hidden = true;
 
@@ -95,14 +118,6 @@ themeBtn.addEventListener("click", () => {
     } else {
         themeBtn.textContent = "🌙";
     }
-});
-
-trueBtn.addEventListener("click", () => {
-    checkAnswer(true);
-});
-
-falseBtn.addEventListener("click", () => {
-    checkAnswer(false);
 });
 
 nextBtn.addEventListener("click", nextQuestion);
