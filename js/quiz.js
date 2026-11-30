@@ -93,8 +93,21 @@ function finalScore() {
     optionsEl.hidden = true;
     nextBtn.hidden = true;
     restartBtn.hidden = false;
-    resultEl.textContent = "";
+
     questionEl.textContent = `${score} av ${questions.length} rätt!`;
+
+    const maxScore = questions.length;
+
+    if (score < maxScore * 0.5) {
+        resultEl.textContent = "Underkänt";
+        resultEl.classList.add("result-fail");
+    } else if (score <= maxScore * 0.75) {
+        resultEl.textContent = "Bra jobbat!";
+        resultEl.classList.add("result-good");
+    } else {
+        resultEl.textContent = "Riktigt bra jobbat!";
+        resultEl.classList.add("result-excellent");
+    }
 }
 
 function restart() {
@@ -104,6 +117,8 @@ function restart() {
     optionsEl.hidden = false;
     nextBtn.hidden = false;
     restartBtn.hidden = true;
+
+    resultEl.classList.remove("result-fail", "result-good", "result-excellent");
 
     showQuestion();
 }

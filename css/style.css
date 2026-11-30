@@ -122,3 +122,15 @@ body.dark .next-btn, body.dark .restart-btn {
 [hidden] {
     display: none !important;
 }
+
+.result-fail {
+    color: #D12E2E;
+}
+
+.result-good {
+    color: #E87609;
+}
+
+.result-excellent {
+    color: #12A34B;
+}
