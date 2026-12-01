@@ -124,13 +124,25 @@ body.dark .next-btn, body.dark .restart-btn {
 }
 
 .result-fail {
-    color: #D12E2E;
+    color: #B82020;
+}
+
+body.dark .result-fail {
+    color: #FF7777;
 }
 
 .result-good {
-    color: #E87609;
+    color: #8B4513;
+}
+
+body.dark .result-good {
+    color: #F2C14E;
 }
 
 .result-excellent {
-    color: #12A34B;
+    color: #087A38;
+}
+
+body.dark .result-excellent {
+    color: #45D483;
 }
