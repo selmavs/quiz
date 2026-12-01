@@ -22,6 +22,22 @@ const questions = [
             { id: "false", text: "Falskt" }
         ],
         answer: ["true"]
+    },
+    {
+        text: "Göteborg är Sveriges tredje största stad",
+        options: [
+            { id: "true", text: "Sant" },
+            { id: "false", text: "Falskt" }
+        ],
+        answer: ["false"]
+    },
+    {
+        text: "Stockholm grundades enligt traditionen av Birger Jarl",
+        options: [
+            { id: "true", text: "Sant" },
+            { id: "false", text: "Falskt" }
+        ],
+        answer: ["true"]
     }
 ];
 
