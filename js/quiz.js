@@ -218,10 +218,10 @@ function renderResults() {
         const badge = document.createElement("span");
 
         if (result.isRight) {
-            badge.textContent = "✓ Rätt";
+            badge.textContent = "Rätt";
             badge.classList.add("badge", "badge-right");
         } else {
-            badge.textContent = "✗ Fel";
+            badge.textContent = "Fel";
             badge.classList.add("badge", "badge-wrong");
         }
 
