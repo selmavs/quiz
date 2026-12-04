@@ -1,4 +1,5 @@
 const themeBtn = document.querySelector("#theme-btn");
+const progressBar = document.querySelector("#progress-bar");
 const quizSection = document.querySelector("#quiz-section");
 const resultSection = document.querySelector("#result-section");
 const questionEl = document.querySelector("#question");
@@ -12,7 +13,6 @@ const restartBtn = document.querySelector("#restart-btn");
 const checkBtn = document.querySelector("#check-btn");
 const resultList = document.querySelector("#result-list");
 const difficultyEl = document.querySelector("#difficulty");
-const progressBar = document.querySelector("#progress-bar");
 
 const questions = [
     { 
@@ -58,6 +58,10 @@ let answered = false;
 let score = 0;
 let results = [];
 
+function updateProgress() {
+    progressBar.value = ((questionIndex + 1) / questions.length) * 100;
+}
+
 function showQuestion() {
     const currentQuestion = questions[questionIndex];
 
@@ -101,6 +105,8 @@ function showQuestion() {
     if (questionIndex === questions.length - 1) {
         nextBtn.textContent = "Se resultat";
     }
+
+    updateProgress();
 }
 
 function submitAnswer() {
