@@ -139,7 +139,7 @@ body.dark .next-btn, body.dark .restart-btn {
     display: none !important;
 }
 
-/* RESULT SECTION */
+/* RESULT */
 .result-fail {
     color: #B82020;
 }

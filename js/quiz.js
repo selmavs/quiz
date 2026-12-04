@@ -10,6 +10,7 @@ const nextBtn = document.querySelector("#next-btn");
 const progressEl = document.querySelector("#progress");
 const restartBtn = document.querySelector("#restart-btn");
 const checkBtn = document.querySelector("#check-btn");
+const resultList = document.querySelector("#result-list");
 
 const questions = [
     { 
@@ -47,6 +48,7 @@ const questions = [
 let questionIndex = 0;
 let answered = false;
 let score = 0;
+let results = [];
 
 function showQuestion() {
     const currentQuestion = questions[questionIndex];
@@ -57,6 +59,7 @@ function showQuestion() {
     nextBtn.textContent = "Nästa fråga";
     answered = false;
     checkBtn.hidden = false;
+    checkBtn.disabled = false;
     optionsEl.innerHTML = "";
     
     let optionType = "";
@@ -107,6 +110,7 @@ function submitAnswer() {
 
 function checkAnswer(chosenIndexes) {
     const answer = questions[questionIndex].answer;
+    const currentQuestion = questions[questionIndex];
 
     const isRight =
         chosenIndexes.length === answer.length &&
@@ -120,9 +124,16 @@ function checkAnswer(chosenIndexes) {
     }
 
     answered = true;
+    checkBtn.disabled = true;
 
     optionsEl.querySelectorAll("button, input").forEach((el) => {
         el.disabled = true;
+    });
+
+    results.push({
+        question: currentQuestion,
+        isRight: isRight,
+        chosenIndexes: chosenIndexes
     });
 }
 
@@ -135,13 +146,13 @@ function nextQuestion() {
     questionIndex++;
 
     if (questionIndex === questions.length) {
-        finalScore();
+        showfinalScore();
     } else {
         showQuestion();
     }
 }
 
-function finalScore() {
+function showfinalScore() {
     quizSection.hidden = true;
     resultSection.hidden = false;
 
@@ -159,11 +170,39 @@ function finalScore() {
         resultMsgEl.textContent = "Riktigt bra jobbat!";
         resultMsgEl.classList.add("result-excellent");
     }
+
+    renderResults();
+}
+
+function renderResults() {
+    resultList.innerHTML = "";
+
+    results.forEach((result, index) => {
+        const li = document.createElement("li");
+        const question = result.question;
+
+        const chosenAnswer = result.chosenIndexes.map((i) => question.options[i]).join(", ");
+        const rightAnswer = question.answer.map((i) => question.options[i]).join(", ");
+
+        const questionTitle = document.createElement("h3");
+        questionTitle.textContent = `Fråga ${index + 1}: ${question.text}`;
+
+        const chosenAnswerText = document.createElement("p");
+        chosenAnswerText.textContent = `Ditt svar: ${chosenAnswer}`;
+
+        const rightAnswerText = document.createElement("p");
+        rightAnswerText.textContent = `Rätt svar: ${rightAnswer}`;
+
+        li.append(questionTitle, chosenAnswerText, rightAnswerText);
+        resultList.append(li);
+    });
 }
 
 function restart() {
     questionIndex = 0;
     score = 0;
+    results = [];
+
     quizSection.hidden = false;
     resultSection.hidden = true;
     resultMsgEl.classList.remove("result-fail", "result-good", "result-excellent");
