@@ -20,14 +20,19 @@
     <main class="container">
         <h1>Quiz</h1>
 
-        <p id="progress" class="progress"></p>
-        <h2 id="question" class="question"></h2>
+        <section id="quiz-section" class="quiz-section">
+            <p id="progress" class="progress"></p>
+            <h2 id="question" class="question"></h2>
+            <div id="options" class="answers"></div>
+            <p id="result" class="result"></p>
+            <button id="next-btn" class="next-btn">Nästa fråga</button>
+        </section>
 
-        <div id="options" class="answers"></div>
-
-        <p id="result" class="result"></p>
-        <button id="next-btn" class="next-btn">Nästa fråga</button>
-        <button id="restart-btn" class="restart-btn" hidden>Spela igen</button>
+        <section id="result-section" class="result-section" hidden>
+            <h2 id="result-title"></h2>
+            <p id="result-msg" class="result-msg"></p>
+            <button id="restart-btn" class="restart-btn">Spela igen</button>
+        </section>
     </main>
 </body>
 

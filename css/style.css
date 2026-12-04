@@ -48,18 +48,21 @@ header {
     margin-inline: auto;
 }
 
-main {
+main, .quiz-section, .result-section {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: 3rem;
     gap: 1rem;
+}
+
+.result-section {
+    gap: 2rem;
 }
 
 h1 {
     font-size: 5rem;
     font-weight: 700;
-    padding-bottom: 4rem;
+    padding: 3rem 0 5rem;
 }
 
 h2 {
@@ -123,6 +126,7 @@ body.dark .next-btn, body.dark .restart-btn {
     display: none !important;
 }
 
+/* RESULT SECTION */
 .result-fail {
     color: #B82020;
 }
@@ -145,4 +149,8 @@ body.dark .result-good {
 
 body.dark .result-excellent {
     color: #45D483;
+}
+
+.result-msg {
+    font-size: 1.2rem;
 }

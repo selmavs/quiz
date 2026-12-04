@@ -1,7 +1,11 @@
 const themeBtn = document.querySelector("#theme-btn");
+const quizSection = document.querySelector("#quiz-section");
+const resultSection = document.querySelector("#result-section");
 const questionEl = document.querySelector("#question");
 const optionsEl = document.querySelector("#options");
 const resultEl = document.querySelector("#result");
+const resultTitle = document.querySelector("#result-title");
+const resultMsgEl = document.querySelector("#result-msg");
 const nextBtn = document.querySelector("#next-btn");
 const progressEl = document.querySelector("#progress");
 const restartBtn = document.querySelector("#restart-btn");
@@ -98,36 +102,31 @@ function nextQuestion() {
 }
 
 function finalScore() {
-    progressEl.textContent = "";
-    optionsEl.hidden = true;
-    nextBtn.hidden = true;
-    restartBtn.hidden = false;
+    quizSection.hidden = true;
+    resultSection.hidden = false;
 
-    questionEl.textContent = `${score} av ${questions.length} rätt!`;
+    resultTitle.textContent = `${score} av ${questions.length} rätt!`;
 
     const maxScore = questions.length;
 
     if (score < maxScore * 0.5) {
-        resultEl.textContent = "Underkänt";
-        resultEl.classList.add("result-fail");
+        resultMsgEl.textContent = "Underkänt";
+        resultMsgEl.classList.add("result-fail");
     } else if (score <= maxScore * 0.75) {
-        resultEl.textContent = "Bra jobbat!";
-        resultEl.classList.add("result-good");
+        resultMsgEl.textContent = "Bra!";
+        resultMsgEl.classList.add("result-good");
     } else {
-        resultEl.textContent = "Riktigt bra jobbat!";
-        resultEl.classList.add("result-excellent");
+        resultMsgEl.textContent = "Riktigt bra jobbat!";
+        resultMsgEl.classList.add("result-excellent");
     }
 }
 
 function restart() {
     questionIndex = 0;
     score = 0;
-
-    optionsEl.hidden = false;
-    nextBtn.hidden = false;
-    restartBtn.hidden = true;
-
-    resultEl.classList.remove("result-fail", "result-good", "result-excellent");
+    quizSection.hidden = false;
+    resultSection.hidden = true;
+    resultMsgEl.classList.remove("result-fail", "result-good", "result-excellent");
 
     showQuestion();
 }
