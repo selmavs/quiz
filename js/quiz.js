@@ -26,6 +26,11 @@ const questions = [
         text: "Stockholm grundades enligt traditionen av Birger Jarl",
         options: ["Sant", "Falskt"],
         answer: [0]
+    },
+    {
+        text: "Vilken är Sveriges näst största ö?",
+        options: ["Gotland", "Hisingen", "Öland", "Orust"],
+        answer: [2]
     }
 ];
 
