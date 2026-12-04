@@ -9,6 +9,7 @@ const resultMsgEl = document.querySelector("#result-msg");
 const nextBtn = document.querySelector("#next-btn");
 const progressEl = document.querySelector("#progress");
 const restartBtn = document.querySelector("#restart-btn");
+const checkBtn = document.querySelector("#check-btn");
 
 const questions = [
     { 
@@ -35,6 +36,11 @@ const questions = [
         text: "Vilken är Sveriges näst största ö?",
         options: ["Gotland", "Hisingen", "Öland", "Orust"],
         answer: [2]
+    },
+    {
+        text: "Vilka av dessa är nationalparker i Sverige?",
+        options: ["Sarek", "Abisko", "Liseberg", "Skansen"],
+        answer: [0, 1]
     }
 ];
 
@@ -50,25 +56,62 @@ function showQuestion() {
     resultEl.textContent = "";
     nextBtn.textContent = "Nästa fråga";
     answered = false;
+    checkBtn.hidden = true;
 
     optionsEl.innerHTML = "";
 
-    currentQuestion.options.forEach((text, index) => {
-        const button = document.createElement("button");
-        button.textContent = text;
-        button.classList.add("answers-btn");
-        button.addEventListener("click", () => {
-            checkAnswer(index);
-        });
+    if (currentQuestion.answer.length > 1) {
+        currentQuestion.options.forEach((text, index) => {
+            const label = document.createElement("label");
+            const checkbox = document.createElement("input");
 
-        optionsEl.append(button);
-    });
+            checkbox.type = "checkbox";
+            checkbox.name = "option";
+            checkbox.value = index;
+
+            label.append(checkbox, text);
+            optionsEl.append(label);
+        });
+        checkBtn.hidden = false;
+    } else {
+        currentQuestion.options.forEach((text, index) => {
+            const button = document.createElement("button");
+            button.textContent = text;
+            button.classList.add("answers-btn");
+            button.addEventListener("click", () => {
+                checkAnswer([index]);
+            });
+
+            optionsEl.append(button);
+        });
+    }
+    
+    if (questionIndex === questions.length - 1) {
+        nextBtn.textContent = "Se resultat";
+    }
 }
 
-function checkAnswer(choiceIndex) {
-    const currentQuestion = questions[questionIndex];
+checkBtn.addEventListener("click", () => {
+    const checkedIndexes = Array.from(
+        document.querySelectorAll('input[name="option"]:checked')
+    ).map((input) => Number(input.value));
 
-    if (currentQuestion.answer.includes(choiceIndex)) {
+    if (checkedIndexes.length < 2) {
+        resultEl.textContent = "Du måste välja minst två svarsalternativ.";
+        return;
+    }
+
+    checkAnswer(checkedIndexes);
+});
+
+function checkAnswer(chosenIndexes) {
+    const answer = questions[questionIndex].answer;
+
+    const isRight =
+        chosenIndexes.length === answer.length &&
+        chosenIndexes.every((index) => answer.includes(index));
+
+    if (isRight) {
         resultEl.textContent = "Rätt!";
         score++;
     } else {
@@ -77,13 +120,9 @@ function checkAnswer(choiceIndex) {
 
     answered = true;
 
-    optionsEl.querySelectorAll("button").forEach((button) => {
-        button.disabled = true;
+    optionsEl.querySelectorAll("button, input").forEach((el) => {
+        el.disabled = true;
     });
-
-    if (questionIndex === questions.length - 1) {
-        nextBtn.textContent = "Se resultat";
-    }
 }
 
 function nextQuestion() {
