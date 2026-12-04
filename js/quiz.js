@@ -120,7 +120,7 @@ function checkAnswer(chosenIndexes) {
         resultEl.textContent = "Rätt!";
         score++;
     } else {
-        resultEl.textContent = "Fel.";
+        resultEl.textContent = "Fel!";
     }
 
     answered = true;
@@ -156,7 +156,7 @@ function showfinalScore() {
     quizSection.hidden = true;
     resultSection.hidden = false;
 
-    resultTitle.textContent = `${score} av ${questions.length} rätt!`;
+    resultTitle.textContent = `${score} av ${questions.length} rätt`;
 
     const maxScore = questions.length;
 
@@ -193,7 +193,21 @@ function renderResults() {
         const rightAnswerText = document.createElement("p");
         rightAnswerText.textContent = `Rätt svar: ${rightAnswer}`;
 
-        li.append(questionTitle, chosenAnswerText, rightAnswerText);
+        const badge = document.createElement("span");
+
+        if (result.isRight) {
+            badge.textContent = "Rätt";
+            badge.classList.add("badge", "badge-right");
+        } else {
+            badge.textContent = "Fel";
+            badge.classList.add("badge", "badge-wrong");
+        }
+
+        const resultInfo = document.createElement("div");
+        resultInfo.classList.add("result-info");
+        resultInfo.append(questionTitle, badge);
+
+        li.append(resultInfo, chosenAnswerText, rightAnswerText);
         resultList.append(li);
     });
 }

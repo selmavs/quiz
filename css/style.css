@@ -191,6 +191,31 @@ h3 {
     font-weight: 600;
 }
 
+.result-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 2.5rem;
+}
+
+.badge {
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-width: 3rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+}
+
+.badge-right {
+    color: #087A38;
+    background: #E3F1E8;
+}
+
+.badge-wrong {
+    color: #B82020;
+    background: #FFEBEB;
+}
+
 .restart-btn {
     margin-bottom: 6rem;
 }
