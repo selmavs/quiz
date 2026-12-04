@@ -56,53 +56,54 @@ function showQuestion() {
     resultEl.textContent = "";
     nextBtn.textContent = "Nästa fråga";
     answered = false;
-    checkBtn.hidden = true;
-
+    checkBtn.hidden = false;
     optionsEl.innerHTML = "";
+    
+    let optionType = "";
 
     if (currentQuestion.answer.length > 1) {
-        currentQuestion.options.forEach((text, index) => {
-            const label = document.createElement("label");
-            const checkbox = document.createElement("input");
-
-            checkbox.type = "checkbox";
-            checkbox.name = "option";
-            checkbox.value = index;
-
-            label.append(checkbox, text);
-            optionsEl.append(label);
-        });
-        checkBtn.hidden = false;
+        optionType = "checkbox";
     } else {
-        currentQuestion.options.forEach((text, index) => {
-            const button = document.createElement("button");
-            button.textContent = text;
-            button.classList.add("answers-btn");
-            button.addEventListener("click", () => {
-                checkAnswer([index]);
-            });
-
-            optionsEl.append(button);
-        });
+        optionType = "radio";
     }
+
+    currentQuestion.options.forEach((text, index) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+
+        input.type = optionType;
+        input.name = "option";
+        input.value = index;
+
+        label.append(input, text);
+        optionsEl.append(label);
+    });
     
     if (questionIndex === questions.length - 1) {
         nextBtn.textContent = "Se resultat";
     }
 }
 
-checkBtn.addEventListener("click", () => {
+function submitAnswer() {
+    const currentQuestion = questions[questionIndex];
+    
     const checkedIndexes = Array.from(
         document.querySelectorAll('input[name="option"]:checked')
     ).map((input) => Number(input.value));
 
-    if (checkedIndexes.length < 2) {
+    if (currentQuestion.answer.length === 1 && checkedIndexes.length < 1) {
+        resultEl.textContent = "Du måste välja ett svarsalternativ.";
+        return;
+    }
+
+    if (currentQuestion.answer.length > 1 && checkedIndexes.length < 2) {
         resultEl.textContent = "Du måste välja minst två svarsalternativ.";
         return;
     }
 
+    resultEl.textContent = "";
     checkAnswer(checkedIndexes);
-});
+}
 
 function checkAnswer(chosenIndexes) {
     const answer = questions[questionIndex].answer;
@@ -184,3 +185,4 @@ themeBtn.addEventListener("click", () => {
 
 nextBtn.addEventListener("click", nextQuestion);
 restartBtn.addEventListener("click", restart);
+checkBtn.addEventListener("click", submitAnswer);
