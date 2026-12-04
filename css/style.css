@@ -167,3 +167,30 @@ body.dark .result-excellent {
 .result-msg {
     font-size: 1.2rem;
 }
+
+ol {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    line-height: 1.5;
+}
+
+ol li {
+    background: rgb(0 0 0 / 0.04);
+    border-radius: 1rem;
+    padding: 1.5rem;
+}
+
+body.dark ol li {
+    background: rgb(255 255 255 / 0.06);
+}
+
+h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.restart-btn {
+    margin-bottom: 6rem;
+}
