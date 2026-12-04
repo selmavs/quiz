@@ -9,35 +9,23 @@ const restartBtn = document.querySelector("#restart-btn");
 const questions = [
     { 
         text: "Vättern är Sveriges största sjö", 
-        options: [
-            { id: "true", text: "Sant" },
-            { id: "false", text: "Falskt" }
-        ],
-        answer: ["false"]
+        options: ["Sant", "Falskt"],
+        answer: [1]
     },
     {
         text: "Sveriges huvudstad ligger vid Mälaren",
-        options: [
-            { id: "true", text: "Sant" },
-            { id: "false", text: "Falskt" }
-        ],
-        answer: ["true"]
+        options: ["Sant", "Falskt"],
+        answer: [0]
     },
     {
         text: "Göteborg är Sveriges tredje största stad",
-        options: [
-            { id: "true", text: "Sant" },
-            { id: "false", text: "Falskt" }
-        ],
-        answer: ["false"]
+        options: ["Sant", "Falskt"],
+        answer: [1]
     },
     {
         text: "Stockholm grundades enligt traditionen av Birger Jarl",
-        options: [
-            { id: "true", text: "Sant" },
-            { id: "false", text: "Falskt" }
-        ],
-        answer: ["true"]
+        options: ["Sant", "Falskt"],
+        answer: [0]
     }
 ];
 
@@ -56,22 +44,22 @@ function showQuestion() {
 
     optionsEl.innerHTML = "";
 
-    currentQuestion.options.forEach((option) => {
+    currentQuestion.options.forEach((text, index) => {
         const button = document.createElement("button");
-        button.textContent = option.text;
+        button.textContent = text;
         button.classList.add("answers-btn");
         button.addEventListener("click", () => {
-            checkAnswer(option.id);
+            checkAnswer(index);
         });
 
         optionsEl.append(button);
     });
 }
 
-function checkAnswer(choiceId) {
+function checkAnswer(choiceIndex) {
     const currentQuestion = questions[questionIndex];
 
-    if (currentQuestion.answer.includes(choiceId)) {
+    if (currentQuestion.answer.includes(choiceIndex)) {
         resultEl.textContent = "Rätt!";
         score++;
     } else {
