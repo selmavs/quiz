@@ -78,7 +78,7 @@ function checkAnswer(choiceIndex) {
 }
 
 function nextQuestion() {
-    if (answered === false) {
+    if (!answered) {
         resultEl.textContent = "Nu var du snabb. Först behöver vi ett svar!";
         return;
     }
