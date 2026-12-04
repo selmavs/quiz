@@ -11,37 +11,45 @@ const progressEl = document.querySelector("#progress");
 const restartBtn = document.querySelector("#restart-btn");
 const checkBtn = document.querySelector("#check-btn");
 const resultList = document.querySelector("#result-list");
+const difficultyEl = document.querySelector("#difficulty");
+const progressBar = document.querySelector("#progress-bar");
 
 const questions = [
     { 
         text: "Vättern är Sveriges största sjö", 
         options: ["Sant", "Falskt"],
-        answer: [1]
+        answer: [1],
+        difficulty: "Lätt"
     },
     {
         text: "Sveriges huvudstad ligger vid Mälaren",
         options: ["Sant", "Falskt"],
-        answer: [0]
+        answer: [0],
+        difficulty: "Lätt"
     },
     {
         text: "Göteborg är Sveriges tredje största stad",
         options: ["Sant", "Falskt"],
-        answer: [1]
+        answer: [1],
+        difficulty: "Medel"
     },
     {
         text: "Stockholm grundades enligt traditionen av Birger Jarl",
         options: ["Sant", "Falskt"],
-        answer: [0]
+        answer: [0],
+        difficulty: "Svår"
     },
     {
         text: "Vilken är Sveriges näst största ö?",
         options: ["Gotland", "Hisingen", "Öland", "Orust"],
-        answer: [2]
+        answer: [2],
+        difficulty: "Lätt"
     },
     {
         text: "Vilka av dessa är nationalparker i Sverige?",
         options: ["Sarek", "Abisko", "Liseberg", "Skansen"],
-        answer: [0, 1]
+        answer: [0, 1],
+        difficulty: "Lätt"
     }
 ];
 
@@ -52,6 +60,14 @@ let results = [];
 
 function showQuestion() {
     const currentQuestion = questions[questionIndex];
+
+    if (currentQuestion.difficulty === "Lätt") {
+        difficultyEl.textContent = "★☆☆ Lätt";
+    } else if (currentQuestion.difficulty === "Medel") {
+        difficultyEl.textContent = "★★☆ Medel";
+    } else {
+        difficultyEl.textContent = "★★★ Svår";
+    }
 
     progressEl.textContent = `Fråga ${questionIndex + 1} av ${questions.length}`;
     questionEl.textContent = currentQuestion.text;
