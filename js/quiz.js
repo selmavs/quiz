@@ -1,18 +1,21 @@
 const themeBtn = document.querySelector("#theme-btn");
 const progressBar = document.querySelector("#progress-bar");
+const progressEl = document.querySelector("#progress");
+
 const quizSection = document.querySelector("#quiz-section");
 const resultSection = document.querySelector("#result-section");
+
 const questionEl = document.querySelector("#question");
 const optionsEl = document.querySelector("#options");
 const resultEl = document.querySelector("#result");
+const checkBtn = document.querySelector("#check-btn");
+const nextBtn = document.querySelector("#next-btn");
+
 const resultTitle = document.querySelector("#result-title");
 const resultMsgEl = document.querySelector("#result-msg");
-const nextBtn = document.querySelector("#next-btn");
-const progressEl = document.querySelector("#progress");
-const restartBtn = document.querySelector("#restart-btn");
-const checkBtn = document.querySelector("#check-btn");
 const resultList = document.querySelector("#result-list");
 const difficultyEl = document.querySelector("#difficulty");
+const restartBtn = document.querySelector("#restart-btn");
 
 const questions = [
     { 
