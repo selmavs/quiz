@@ -269,7 +269,7 @@ themeBtn.addEventListener("click", () => {
     }
 });
 
+startBtn.addEventListener("click", startQuiz);
+checkBtn.addEventListener("click", submitAnswer);
 nextBtn.addEventListener("click", nextQuestion);
 restartBtn.addEventListener("click", restart);
-checkBtn.addEventListener("click", submitAnswer);
-startBtn.addEventListener("click", startQuiz);
