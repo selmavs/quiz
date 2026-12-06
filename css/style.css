@@ -50,6 +50,49 @@ header {
     margin-inline: auto;
 }
 
+/* START */
+.start-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.start-text {
+    font-size: 2rem;
+}
+
+.start-description {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2.5rem 0 3.5rem;
+}
+
+.start-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+}
+
+.start-info p:first-child {
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+}
+
+body.dark .start-info p:first-child {
+    color: #C1C3C7;
+}
+
+.start-info p:last-child {
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
 /* QUIZ */
 main, .quiz-section, .result-section {
     display: flex;
@@ -155,7 +198,7 @@ input[type="radio"] {
 }
 
 .check-btn {
-    padding: 0.75rem 1.5rem;
+    padding: 0.75rem 2rem;
     margin-top: 0.75rem;
     min-width: 8rem;
     border: none;
@@ -164,7 +207,7 @@ input[type="radio"] {
     background: var(--color-primary);
     font: inherit;
     font-weight: 500;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     cursor: pointer;
 }
 

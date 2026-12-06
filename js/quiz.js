@@ -1,4 +1,8 @@
 const themeBtn = document.querySelector("#theme-btn");
+
+const startSection = document.querySelector("#start-section");
+const startBtn = document.querySelector("#start-btn");
+
 const progressBar = document.querySelector("#progress-bar");
 const progressEl = document.querySelector("#progress");
 
@@ -60,6 +64,12 @@ let questionIndex = 0;
 let answered = false;
 let score = 0;
 let results = [];
+
+function startQuiz() {
+    startSection.hidden = true;
+    quizSection.hidden = false;
+    showQuestion();
+}
 
 function updateProgress() {
     progressBar.value = ((questionIndex + 1) / questions.length) * 100;
@@ -249,8 +259,6 @@ function restart() {
     showQuestion();
 }
 
-showQuestion();
-
 themeBtn.addEventListener("click", () => {
     document.body.classList.toggle("dark");
 
@@ -264,3 +272,4 @@ themeBtn.addEventListener("click", () => {
 nextBtn.addEventListener("click", nextQuestion);
 restartBtn.addEventListener("click", restart);
 checkBtn.addEventListener("click", submitAnswer);
+startBtn.addEventListener("click", startQuiz);
