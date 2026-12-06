@@ -25,7 +25,7 @@ Projektarbete i kursen JavaScript 1.
 ## Tekniker
 
 - JavaScript
-- DOM-manipulation (`querySelector()`, `createElement`())
+- DOM-manipulation (`querySelector()`, `createElement()`)
 - Event listeners (`addEventListeners()`)
 - Array-metoder (`forEach()`, `map()`, `every()`, `includes()`)
 - Template literals
