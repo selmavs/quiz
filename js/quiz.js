@@ -1,6 +1,7 @@
 const themeBtn = document.querySelector("#theme-btn");
 
 const startSection = document.querySelector("#start-section");
+const startCount = document.querySelector("#start-count");
 const startBtn = document.querySelector("#start-btn");
 
 const progressBar = document.querySelector("#progress-bar");
@@ -65,6 +66,8 @@ let answered = false;
 let score = 0;
 let results = [];
 
+startCount.textContent = questions.length;
+
 function startQuiz() {
     startSection.hidden = true;
     quizSection.hidden = false;
@@ -72,7 +75,8 @@ function startQuiz() {
 }
 
 function updateProgress() {
-    progressBar.value = ((questionIndex + 1) / questions.length) * 100;
+    progressBar.max = questions.length;
+    progressBar.value = questionIndex + 1;
 }
 
 function renderOptions(question) {
