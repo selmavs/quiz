@@ -181,13 +181,13 @@ function nextQuestion() {
     questionIndex++;
 
     if (questionIndex === questions.length) {
-        showfinalScore();
+        showFinalScore();
     } else {
         showQuestion();
     }
 }
 
-function showfinalScore() {
+function showFinalScore() {
     quizSection.hidden = true;
     resultSection.hidden = false;
 
