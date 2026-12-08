@@ -75,6 +75,30 @@ function updateProgress() {
     progressBar.value = ((questionIndex + 1) / questions.length) * 100;
 }
 
+function renderOptions(question) {
+    optionsEl.innerHTML = "";
+    
+    let optionType = "";
+
+    if (question.answer.length > 1) {
+        optionType = "checkbox";
+    } else {
+        optionType = "radio";
+    }
+
+    question.options.forEach((text, index) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+
+        input.type = optionType;
+        input.name = "option";
+        input.value = index;
+
+        label.append(input, text);
+        optionsEl.append(label);
+    });
+}
+
 function showQuestion() {
     const currentQuestion = questions[questionIndex];
 
@@ -91,29 +115,9 @@ function showQuestion() {
     resultEl.textContent = "";
     nextBtn.textContent = "Nästa fråga";
     answered = false;
-    checkBtn.hidden = false;
     checkBtn.disabled = false;
-    optionsEl.innerHTML = "";
-    
-    let optionType = "";
 
-    if (currentQuestion.answer.length > 1) {
-        optionType = "checkbox";
-    } else {
-        optionType = "radio";
-    }
-
-    currentQuestion.options.forEach((text, index) => {
-        const label = document.createElement("label");
-        const input = document.createElement("input");
-
-        input.type = optionType;
-        input.name = "option";
-        input.value = index;
-
-        label.append(input, text);
-        optionsEl.append(label);
-    });
+    renderOptions(currentQuestion);
     
     if (questionIndex === questions.length - 1) {
         nextBtn.textContent = "Se resultat";
@@ -144,8 +148,8 @@ function submitAnswer() {
 }
 
 function checkAnswer(chosenIndexes) {
-    const answer = questions[questionIndex].answer;
     const currentQuestion = questions[questionIndex];
+    const answer = currentQuestion.answer;
 
     const isRight =
         chosenIndexes.length === answer.length &&
@@ -161,8 +165,8 @@ function checkAnswer(chosenIndexes) {
     answered = true;
     checkBtn.disabled = true;
 
-    optionsEl.querySelectorAll("button, input").forEach((el) => {
-        el.disabled = true;
+    optionsEl.querySelectorAll("input").forEach((input) => {
+        input.disabled = true;
     });
 
     results.push({
