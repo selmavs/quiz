@@ -54,10 +54,46 @@ const questions = [
         difficulty: "Lätt"
     },
     {
+        text: "Vilken ö ligger både Stockholms slott och Gamla stan på?",
+        options: ["Södermalm", "Stadsholmen", "Riddarholmen", "Helgeandsholmen"],
+        answer: [1],
+        difficulty: "Medel"
+    },
+    {
+        text: "Vilket år bytte Sverige från vänstertrafik till högertrafik?",
+        options: ["1957", "1963", "1967", "1972"],
+        answer: [2],
+        difficulty: "Svår"
+    },
+    {
+        text: "Vilket av följande landskap gränsar INTE till Uppland?",
+        options: ["Gästrikland", "Västmanland", "Södermanland", "Dalarna"],
+        answer: [3],
+        difficulty: "Svår"
+    },
+    {
         text: "Vilka av dessa är nationalparker i Sverige?",
         options: ["Sarek", "Abisko", "Liseberg", "Skansen"],
         answer: [0, 1],
         difficulty: "Lätt"
+    },
+    {
+        text: "Vilka två älvar ingår i Sveriges längsta älvsystem?",
+        options: ["Klarälven", "Dalälven", "Göta älv", "Luleälven"],
+        answer: [0, 2],
+        difficulty: "Medel"
+    },
+    {
+        text: "Vilka av dessa saker är svenska uppfinningar eller innovationer?",
+        options: ["Skiftnyckeln", "Tetra Pak-förpackningen", "Paraplyet", "Trepunktsbältet"],
+        answer: [0, 1, 3],
+        difficulty: "Svår"
+    },
+    {
+        text: "Vilka av följande företag grundades i Sverige?",
+        options: ["Ericsson", "Acne Studios", "Nokia", "Polestar"],
+        answer: [0, 1, 3],
+        difficulty: "Svår"
     }
 ];
 
