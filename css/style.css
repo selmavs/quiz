@@ -180,6 +180,7 @@ body.dark .progress, body.dark .difficulty {
     flex-direction: column;
     gap: 1rem;
     width: 100%;
+    border: none;
 }
 
 label {
