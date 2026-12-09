@@ -256,6 +256,14 @@ input[type="radio"] {
     background: var(--color-primary);
 }
 
+.check-btn:hover, .start-btn:hover {
+    background: #F0C518;
+}
+
+body.dark .check-btn:hover, body.dark .start-btn:hover {
+    background: #D6AD0B;
+}
+
 .next-btn, .restart-btn {
     color: var(--color-dm-text);
     background: var(--color-dm-bg);
@@ -263,12 +271,11 @@ input[type="radio"] {
 }
 
 .next-btn:hover, .restart-btn:hover {
-    background: var(--color-bg-alt);
+    background: var(--color-text-muted);
 }
 
 body.dark .next-btn, body.dark .restart-btn {
-    color: var(--color-bg);
-    border: 1px solid var(--color-bg);
+    background: #22304A;
 }
 
 body.dark .next-btn:hover, body.dark .restart-btn:hover {
