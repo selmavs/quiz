@@ -47,7 +47,7 @@ body.dark {
 }
 
 main {
-    padding-bottom: 8rem;
+    padding: 0 1rem 8rem;
 }
 
 .theme-btn {
@@ -67,7 +67,7 @@ body.dark .theme-btn {
 header {
     display: flex;
     justify-content: flex-end;
-    padding-top: 2rem;
+    padding: 2rem 1rem 0;
 }
 
 .container {
