@@ -46,6 +46,10 @@ body.dark {
     color: var(--color-dm-text);
 }
 
+main {
+    padding-bottom: 2rem;
+}
+
 .theme-btn {
     font-size: 1.75rem;
     border-radius: 50%;
@@ -80,7 +84,9 @@ h1 {
 .btn {
     font: inherit;
     font-weight: 500;
-    padding: 0.8rem 1.5rem;
+    font-size: 1.025rem;
+    min-width: 8.5rem;
+    padding: 0.85rem 1rem;
     border: none;
     border-radius: 999px;
     cursor: pointer;
@@ -141,7 +147,6 @@ body.dark .start-info p:first-child {
 .start-btn {
     color: var(--color-text);
     background: var(--color-primary);
-    min-width: 9rem;
 }
 
 /* QUIZ */
@@ -244,9 +249,8 @@ input[type="radio"] {
 }
 
 .result {
-    min-height: 2.5rem;
     padding: 0.5rem 0;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     color: var(--color-text-muted);
 }
 
@@ -255,7 +259,6 @@ body.dark .result {
 }
 
 .check-btn {
-    min-width: 8rem;
     color: var(--color-text);
     background: var(--color-primary);
 }
@@ -271,7 +274,6 @@ body.dark .check-btn:hover, body.dark .start-btn:hover {
 .next-btn, .restart-btn {
     color: var(--color-dm-text);
     background: var(--color-dm-bg);
-    min-width: 8rem;
 }
 
 .next-btn:hover, .restart-btn:hover {
@@ -279,11 +281,12 @@ body.dark .check-btn:hover, body.dark .start-btn:hover {
 }
 
 body.dark .next-btn, body.dark .restart-btn {
-    background: #22304A;
+    color: var(--color-dm-bg);
+    background: var(--color-dm-text);
 }
 
 body.dark .next-btn:hover, body.dark .restart-btn:hover {
-    background: var(--color-dm-bg-alt);
+    background: #D9D3CE;
 }
 
 [hidden] {
