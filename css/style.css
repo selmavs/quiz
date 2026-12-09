@@ -250,6 +250,10 @@ input[type="radio"] {
     color: var(--color-text-muted);
 }
 
+body.dark .result {
+    color: var(--color-dm-text-muted);
+}
+
 .check-btn {
     min-width: 8rem;
     color: var(--color-text);
