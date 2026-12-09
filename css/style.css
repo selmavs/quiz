@@ -47,7 +47,7 @@ body.dark {
 }
 
 main {
-    padding-bottom: 2rem;
+    padding-bottom: 7rem;
 }
 
 .theme-btn {
@@ -161,10 +161,6 @@ main, .quiz-section, .result-section {
     width: 100%;
     max-width: 35rem;
     margin-inline: auto;
-}
-
-.result-section {
-    gap: 2rem;
 }
 
 h2 {
@@ -320,6 +316,7 @@ body.dark .result-excellent {
 
 .result-msg {
     font-size: 1.2rem;
+    padding-bottom: 1rem;
 }
 
 ol {
@@ -381,5 +378,5 @@ body.dark .badge-wrong {
 }
 
 .restart-btn {
-    margin-bottom: 6rem;
+    margin-top: 1rem;
 }
