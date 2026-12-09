@@ -14,6 +14,7 @@ Projektarbete i kursen JavaScript 1.
 
 - Progress bar
 - Frågor med svårighetsgrader lätt-svår
+- Möjlighet att slumpa ordningen på frågorna
 - Sant/falskt-frågor
 - Flervalsfrågor med ett rätt svar (radio-buttons)
 - Flervalsfrågor med flera rätta svar (checkboxes)

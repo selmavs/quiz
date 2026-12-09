@@ -2,6 +2,7 @@ const themeBtn = document.querySelector("#theme-btn");
 
 const startSection = document.querySelector("#start-section");
 const startCount = document.querySelector("#start-count");
+const randomizeCb = document.querySelector("#randomize");
 const startBtn = document.querySelector("#start-btn");
 
 const progressBar = document.querySelector("#progress-bar");
@@ -54,7 +55,7 @@ const questions = [
         difficulty: "Lätt"
     },
     {
-        text: "Vilken ö ligger både Stockholms slott och Gamla stan på?",
+        text: "Vilken ö ligger både Kungliga slottet och Gamla stan på?",
         options: ["Södermalm", "Stadsholmen", "Riddarholmen", "Helgeandsholmen"],
         answer: [1],
         difficulty: "Medel"
@@ -97,6 +98,7 @@ const questions = [
     }
 ];
 
+let quizQuestions = [];
 let questionIndex = 0;
 let answered = false;
 let score = 0;
@@ -104,14 +106,25 @@ let results = [];
 
 startCount.textContent = questions.length;
 
+function getQuizQuestions(list) {
+    const copy = [...list];
+
+    if (randomizeCb.checked) {
+        copy.sort(() => Math.random() - 0.5);
+    }
+
+    return copy;
+}
+
 function startQuiz() {
     startSection.hidden = true;
     quizSection.hidden = false;
+    quizQuestions = getQuizQuestions(questions);
     showQuestion();
 }
 
 function updateProgress() {
-    progressBar.max = questions.length;
+    progressBar.max = quizQuestions.length;
     progressBar.value = questionIndex + 1;
 }
 
@@ -140,7 +153,7 @@ function renderOptions(question) {
 }
 
 function showQuestion() {
-    const currentQuestion = questions[questionIndex];
+    const currentQuestion = quizQuestions[questionIndex];
 
     if (currentQuestion.difficulty === "Lätt") {
         difficultyEl.textContent = "★☆☆ Lätt";
@@ -150,7 +163,7 @@ function showQuestion() {
         difficultyEl.textContent = "★★★ Svår";
     }
 
-    progressEl.textContent = `Fråga ${questionIndex + 1} av ${questions.length}`;
+    progressEl.textContent = `Fråga ${questionIndex + 1} av ${quizQuestions.length}`;
     questionEl.textContent = currentQuestion.text;
     resultEl.textContent = "";
     nextBtn.textContent = "Nästa fråga";
@@ -159,7 +172,7 @@ function showQuestion() {
 
     renderOptions(currentQuestion);
     
-    if (questionIndex === questions.length - 1) {
+    if (questionIndex === quizQuestions.length - 1) {
         nextBtn.textContent = "Se resultat";
     }
 
@@ -167,7 +180,7 @@ function showQuestion() {
 }
 
 function submitAnswer() {
-    const currentQuestion = questions[questionIndex];
+    const currentQuestion = quizQuestions[questionIndex];
     
     const checkedIndexes = Array.from(
         document.querySelectorAll('input[name="option"]:checked')
@@ -188,7 +201,7 @@ function submitAnswer() {
 }
 
 function checkAnswer(chosenIndexes) {
-    const currentQuestion = questions[questionIndex];
+    const currentQuestion = quizQuestions[questionIndex];
     const answer = currentQuestion.answer;
 
     const isRight =
@@ -224,7 +237,7 @@ function nextQuestion() {
     
     questionIndex++;
 
-    if (questionIndex === questions.length) {
+    if (questionIndex === quizQuestions.length) {
         showFinalScore();
     } else {
         showQuestion();
@@ -235,9 +248,9 @@ function showFinalScore() {
     quizSection.hidden = true;
     resultSection.hidden = false;
 
-    resultTitle.textContent = `${score} av ${questions.length} rätt`;
+    resultTitle.textContent = `${score} av ${quizQuestions.length} rätt`;
 
-    const maxScore = questions.length;
+    const maxScore = quizQuestions.length;
 
     if (score < maxScore * 0.5) {
         resultMsgEl.textContent = "Underkänt";
@@ -292,6 +305,7 @@ function renderResults() {
 }
 
 function restart() {
+    quizQuestions = getQuizQuestions(questions);
     questionIndex = 0;
     score = 0;
     results = [];
