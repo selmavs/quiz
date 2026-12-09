@@ -165,7 +165,7 @@ function showQuestion() {
 
     progressEl.textContent = `Fråga ${questionIndex + 1} av ${quizQuestions.length}`;
     questionEl.textContent = currentQuestion.text;
-    resultEl.textContent = "";
+    resultEl.textContent = "Nu kör vi!";
     nextBtn.textContent = "Nästa fråga";
     answered = false;
     checkBtn.disabled = false;

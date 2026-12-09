@@ -41,7 +41,7 @@
                     </label>
                 </div>
             </div>
-            <button id="start-btn" class="check-btn">Starta quiz</button>
+            <button id="start-btn" class="btn start-btn">Starta quiz</button>
         </section>
 
         <section id="quiz-section" class="quiz-section" hidden>
@@ -55,16 +55,18 @@
 
             <h2 id="question" class="question"></h2>
             <fieldset id="options" class="answers"></fieldset>
-            <button id="check-btn" class="check-btn">Svara</button>
             <p id="result" class="result"></p>
-            <button id="next-btn" class="next-btn">Nästa fråga</button>
+            <div class="actions">
+                <button id="check-btn" class="btn check-btn">Svara</button>
+                <button id="next-btn" class="btn next-btn">Nästa fråga</button>
+            </div>
         </section>
 
         <section id="result-section" class="result-section" hidden>
             <h2 id="result-title"></h2>
             <p id="result-msg" class="result-msg"></p>
             <ol id="result-list" class="result-list"></ol>
-            <button id="restart-btn" class="restart-btn">Spela igen</button>
+            <button id="restart-btn" class="btn restart-btn">Spela igen</button>
         </section>
     </main>
 </body>
